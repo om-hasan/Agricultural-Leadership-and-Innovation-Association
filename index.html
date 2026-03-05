@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جمعية الريادة والابتكار الزراعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #060e03;
+  --bg2:     #0a1606;
+  --surface: #102008;
+  --border:  rgba(90,180,40,0.13);
+  --border2: rgba(90,180,40,0.28);
+  --green:   #357a16;
+  --sage:    #52a82a;
+  --lime:    #82c93e;
+  --glow:    #65c025;
+  --gold:    #c9a030;
+  --gold2:   #ebbe50;
+  --text:    #deebd0;
+  --text2:   #8aad72;
+  --text3:   #4e6e38;
+  --white:   #ffffff;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── CURSOR ─── */
+#cur {
+  position:fixed; width:9px; height:9px;
+  background:var(--glow); border-radius:50%;
+  pointer-events:none; z-index:99999;
+  left:0; top:0;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:screen;
+  transition:width .18s, height .18s, background .18s;
+}
+#cur-ring {
+  position:fixed; width:32px; height:32px;
+  border:1.5px solid rgba(101,192,37,.38);
+  border-radius:50%; pointer-events:none; z-index:99998;
+  left:0; top:0;
+  transform:translate(-50%,-50%);
+  transition:width .22s, height .22s, border-color .22s;
+}
+body:has(a:hover) #cur,
+body:has(button:hover) #cur { width:16px; height:16px; background:var(--gold2); }
+body:has(a:hover) #cur-ring,
+body:has(button:hover) #cur-ring { width:46px; height:46px; border-color:rgba(200,160,48,.5); }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--green); border-radius:2px; }
+
+/* ─── PROGRESS BAR ─── */
+#bar {
+  position:fixed; top:0; left:0; height:2px; width:0%;
+  background:linear-gradient(90deg, var(--sage), var(--lime), var(--gold));
+  z-index:3000; box-shadow:0 0 8px rgba(101,192,37,.7);
+  transition:width .08s linear;
+}
+
+/* ─── NAV ─── */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  height:68px; padding:0 3.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:background .4s, border-color .4s, box-shadow .4s;
+}
+#nav.solid {
+  background:rgba(6,14,3,.92);
+  backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 6px 40px rgba(0,0,0,.55);
+}
+.nav-brand {
+  display:flex; align-items:center; gap:11px;
+  text-decoration:none; cursor:none;
+}
+.nav-logo {
+  width:40px; height:40px; flex-shrink:0;
+  background:linear-gradient(135deg,var(--green),var(--sage));
+  border-radius:11px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:19px;
+  box-shadow:0 0 18px rgba(82,168,42,.32);
+  position:relative; overflow:hidden;
+}
+.nav-logo::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),transparent);
+}
+.nav-title { font-family:'Tajawal',sans-serif; font-weight:800; font-size:.93rem; color:var(--text); line-height:1.2; }
+.nav-sub { font-size:.67rem; color:var(--text3); }
+
+.nav-links { display:flex; list-style:none; gap:.25rem; align-items:center; }
+.nav-links a {
+  text-decoration:none; cursor:none; font-size:.87rem; font-weight:500;
+  color:var(--text2); padding:7px 14px; border-radius:50px;
+  transition:all .24s; border:1px solid transparent;
+}
+.nav-links a:hover, .nav-links a.active {
+  color:var(--white); background:rgba(82,168,42,.16); border-color:var(--border2);
+}
+.nav-cta {
+  background:linear-gradient(135deg,var(--green),var(--sage)) !important;
+  color:var(--white) !important; border-color:transparent !important;
+  font-weight:700 !important;
+  box-shadow:0 0 18px rgba(82,168,42,.35);
+}
+.nav-cta:hover { box-shadow:0 0 32px rgba(82,168,42,.55) !important; transform:translateY(-1px); }
+
+.nav-toggle {
+  display:none; background:none;
+  border:1px solid var(--border); border-radius:8px;
+  padding:7px 10px; color:var(--text);
+  cursor:pointer; font-size:1.1rem;
+}
+.mobile-nav {
+  display:none; position:fixed;
+  top:68px; left:0; right:0; z-index:999;
+  background:rgba(6,14,3,.97);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:1rem;
+}
+.mobile-nav.open { display:block; }
+.mobile-nav a {
+  display:block; text-decoration:none; cursor:pointer;
+  color:var(--text2); font-size:.95rem; font-weight:500;
+  padding:12px 16px; border-radius:10px;
+  transition:all .2s; margin-bottom:.25rem;
+}
+.mobile-nav a:hover, .mobile-nav a.active { background:rgba(82,168,42,.1); color:var(--white); }
+
+/* ─── SECTION DOTS NAV ─── */
+#dots {
+  position:fixed; left:1.6rem; top:50%;
+  transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:.7rem;
+  z-index:800;
+}
+.dot {
+  width:7px; height:7px;
+  border-radius:50%; background:var(--text3);
+  cursor:pointer; transition:all .3s;
+  border:none; padding:0;
+}
+.dot.active { background:var(--lime); box-shadow:0 0 8px rgba(130,201,62,.7); transform:scale(1.4); }
+.dot:hover { background:var(--sage); transform:scale(1.3); }
+
+/* ─── GLOBAL SECTION WRAP ─── */
+.section-wrap { max-width:1260px; margin:0 auto; padding:100px 3.5rem; }
+
+/* ─── SHARED SECTION HEADER ─── */
+.sh { margin-bottom:3.5rem; }
+.sh-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.71rem; font-weight:700; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--lime); margin-bottom:.8rem;
+}
+.sh-tag::before { content:''; width:18px; height:2px; background:linear-gradient(90deg,var(--lime),transparent); }
+.sh-title {
+  font-family:'Tajawal',sans-serif;
+  font-size:2.8rem; font-weight:900;
+  color:var(--white); line-height:1.15; margin-bottom:.7rem;
+}
+.sh-title span {
+  background:linear-gradient(135deg,var(--lime),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.sh-desc { font-size:.98rem; color:var(--text2); line-height:1.9; max-width:580px; }
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal {
+  opacity:0;
+  transform:translateY(36px);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in { opacity:1; transform:translateY(0); }
+.reveal-left {
+  opacity:0; transform:translateX(40px);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+}
+.reveal-left.in { opacity:1; transform:translateX(0); }
+.reveal-scale {
+  opacity:0; transform:scale(.92);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+}
+.reveal-scale.in { opacity:1; transform:scale(1); }
+
+/* stagger delays */
+.d1 { transition-delay:.08s; }
+.d2 { transition-delay:.16s; }
+.d3 { transition-delay:.24s; }
+.d4 { transition-delay:.32s; }
+.d5 { transition-delay:.40s; }
+.d6 { transition-delay:.48s; }
+.d7 { transition-delay:.56s; }
+
+/* ─────────────────────────────────
+   HERO
+───────────────────────────────── */
+#hero {
+  min-height:100vh;
+  position:relative; overflow:hidden;
+  display:flex; align-items:center;
+}
+.hero-canvas {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 72% 65% at 12% 50%, rgba(40,110,12,.2) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 55% at 84% 18%, rgba(72,148,22,.11) 0%, transparent 58%),
+    radial-gradient(ellipse 42% 42% at 58% 82%, rgba(28,76,8,.16) 0%, transparent 55%),
+    var(--bg);
+}
+.grain {
+  position:absolute; inset:0; opacity:.03; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;
+  /* animation:grain 1.6s steps(3) infinite; */
+}
+@keyframes grain {
+  0%   { transform:translate(0,0); }
+  20%  { transform:translate(-3%,-5%); }
+  40%  { transform:translate(4%,2%); }
+  60%  { transform:translate(-2%,5%); }
+  80%  { transform:translate(5%,-3%); }
+  100% { transform:translate(0,0); }
+}
+.orb {
+  position:absolute; border-radius:50%;
+  filter:blur(90px); pointer-events:none;
+  animation:orbFloat 11s ease-in-out infinite;
+}
+.o1 { width:520px; height:520px; left:-160px; top:5%; background:radial-gradient(circle, rgba(53,122,22,.22), transparent 70%); animation-delay:0s; }
+.o2 { width:360px; height:360px; right:2%; top:25%; background:radial-gradient(circle, rgba(82,168,42,.13), transparent 70%); animation-delay:-4s; }
+.o3 { width:260px; height:260px; left:38%; bottom:6%; background:radial-gradient(circle, rgba(201,160,48,.1), transparent 70%); animation-delay:-8s; }
+@keyframes orbFloat {
+  0%,100% { transform:translate(0,0) scale(1); }
+  33%     { transform:translate(22px,-30px) scale(1.05); }
+  66%     { transform:translate(-14px,20px) scale(.95); }
+}
+.hero-grid-lines {
+  position:absolute; inset:0; opacity:.055; pointer-events:none; overflow:hidden;
+}
+.hero-grid-lines svg { width:100%; height:100%; }
+
+.hero-wrap {
+  position:relative; max-width:1260px; margin:0 auto;
+  padding:130px 3.5rem 90px;
+  display:grid; grid-template-columns:1.1fr 1fr;
+  gap:5rem; align-items:center; width:100%;
+}
+
+/* hero left animate in on load */
+.hero-left > * {
+  opacity:0; transform:translateY(30px);
+  animation:heroIn .8s cubic-bezier(.22,1,.36,1) forwards;
+}
+.hero-left > *:nth-child(1) { animation-delay:.15s; }
+.hero-left > *:nth-child(2) { animation-delay:.28s; }
+.hero-left > *:nth-child(3) { animation-delay:.42s; }
+.hero-left > *:nth-child(4) { animation-delay:.56s; }
+@keyframes heroIn {
+  to { opacity:1; transform:translateY(0); }
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:10px;
+  background:rgba(82,168,42,.08); border:1px solid rgba(82,168,42,.26);
+  padding:6px 17px; border-radius:50px;
+  font-size:.77rem; font-weight:700;
+  color:var(--lime); letter-spacing:1.5px; text-transform:uppercase;
+  margin-bottom:1.8rem;
+}
+.badge-dot {
+  width:6px; height:6px; background:var(--glow); border-radius:50%;
+  box-shadow:0 0 8px var(--glow);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:.35; transform:scale(1.7); }
+}
+
+.hero-h1 {
+  font-family:'Tajawal',sans-serif;
+  font-size:4.3rem; font-weight:900;
+  line-height:1.1; color:var(--white); margin-bottom:1.5rem;
+}
+.hero-h1 em {
+  font-style:normal;
+  background:linear-gradient(125deg, var(--lime) 0%, var(--gold) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  position:relative;
+}
+.hero-h1 em::after {
+  content:''; position:absolute;
+  bottom:-3px; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--lime), var(--gold), transparent);
+  border-radius:2px; opacity:.45;
+}
+
+.hero-p { font-size:1.07rem; color:var(--text2); line-height:2; margin-bottom:2.4rem; max-width:490px; }
+
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+
+.btn-glow {
+  display:inline-flex; align-items:center; gap:9px;
+  background:linear-gradient(135deg,var(--green),var(--sage));
+  color:var(--white); padding:13px 28px;
+  border-radius:12px; font-family:'Cairo',sans-serif;
+  font-weight:700; font-size:.94rem;
+  border:none; cursor:none; transition:all .3s;
+  box-shadow:0 0 26px rgba(82,168,42,.35), 0 4px 14px rgba(0,0,0,.4);
+  position:relative; overflow:hidden;
+}
+.btn-glow::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),transparent);
+  opacity:0; transition:opacity .3s;
+}
+.btn-glow:hover::before { opacity:1; }
+.btn-glow:hover {
+  transform:translateY(-3px);
+  box-shadow:0 0 42px rgba(82,168,42,.55), 0 8px 22px rgba(0,0,0,.5);
+}
+.btn-arr {
+  width:21px; height:21px; background:rgba(255,255,255,.2);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:.73rem; transition:transform .3s;
+}
+.btn-glow:hover .btn-arr { transform:translateX(-4px); }
+
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; color:var(--text);
+  padding:12px 25px; border-radius:12px;
+  font-family:'Cairo',sans-serif; font-weight:600; font-size:.94rem;
+  border:1px solid var(--border2); cursor:none; transition:all .3s;
+  backdrop-filter:blur(8px);
+}
+.btn-ghost:hover { background:rgba(82,168,42,.09); border-color:rgba(82,168,42,.5); transform:translateY(-2px); color:var(--white); }
+
+/* hero stat tiles */
+.hero-stats {
+  display:grid; grid-template-columns:1fr 1fr; gap:1rem;
+  animation:heroStatsIn .9s cubic-bezier(.22,1,.36,1) .6s both;
+}
+@keyframes heroStatsIn {
+  from { opacity:0; transform:translateX(-30px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+.hstat {
+  background:rgba(16,32,8,.75); border:1px solid var(--border);
+  border-radius:22px; padding:1.8rem 1.4rem;
+  text-align:center; backdrop-filter:blur(14px);
+  transition:transform .35s, box-shadow .35s, border-color .35s;
+  position:relative; overflow:hidden;
+}
+.hstat::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(101,192,37,.5), transparent);
+}
+.hstat::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 120%, rgba(82,168,42,.08), transparent 65%);
+  opacity:0; transition:opacity .35s;
+}
+.hstat:hover { transform:translateY(-5px); border-color:var(--border2); box-shadow:0 18px 48px rgba(0,0,0,.45), 0 0 24px rgba(82,168,42,.09); }
+.hstat:hover::after { opacity:1; }
+.hstat.feat {
+  background:linear-gradient(135deg,rgba(53,122,22,.24),rgba(82,168,42,.13));
+  border-color:rgba(82,168,42,.3);
+}
+.hstat-ico { font-size:1.55rem; margin-bottom:.65rem; filter:drop-shadow(0 0 7px rgba(101,192,37,.45)); }
+.hstat-num {
+  font-family:'Tajawal',sans-serif; font-size:2.6rem; font-weight:900;
+  background:linear-gradient(135deg,var(--lime),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  line-height:1; margin-bottom:.3rem;
+}
+.hstat-lbl { font-size:.77rem; color:var(--text3); font-weight:500; }
+
+/* section divider */
+.sdiv { height:1px; background:linear-gradient(90deg,transparent,var(--border2),transparent); margin:0; }
+
+/* ─────────────────────────────────
+   HOME / SERVICES
+───────────────────────────────── */
+#services { background:var(--bg); }
+.svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+.svc-card {
+  background:rgba(10,22,6,.85); border:1px solid var(--border);
+  border-radius:22px; padding:2rem;
+  transition:transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s, border-color .4s;
+  position:relative; overflow:hidden; cursor:none;
+}
+.svc-card::before {
+  content:''; position:absolute;
+  bottom:0; left:8%; right:8%; height:1px;
+  background:linear-gradient(90deg,transparent,var(--sage),transparent);
+  transform:scaleX(0); transform-origin:center;
+  transition:transform .42s cubic-bezier(.22,1,.36,1);
+}
+.svc-card::after {
+  content:''; position:absolute; inset:0; border-radius:22px;
+  background:linear-gradient(135deg,rgba(82,168,42,.06),transparent);
+  opacity:0; transition:opacity .4s;
+}
+.svc-card:hover { transform:translateY(-9px); border-color:var(--border2); box-shadow:0 24px 58px rgba(0,0,0,.52), 0 0 22px rgba(82,168,42,.07); }
+.svc-card:hover::before { transform:scaleX(1); }
+.svc-card:hover::after { opacity:1; }
+.svc-ico {
+  width:52px; height:52px;
+  background:rgba(53,122,22,.15); border:1px solid rgba(82,168,42,.22);
+  border-radius:14px; display:flex; align-items:center; justify-content:center;
+  font-size:1.45rem; margin-bottom:1.25rem;
+  transition:background .3s, border-color .3s;
+}
+.svc-card:hover .svc-ico { background:rgba(53,122,22,.28); border-color:rgba(82,168,42,.45); }
+.svc-card h3 { font-family:'Tajawal',sans-serif; font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:.55rem; }
+.svc-card p  { font-size:.87rem; color:var(--text2); line-height:1.85; }
+.svc-more { display:inline-flex; align-items:center; gap:5px; margin-top:1rem; font-size:.78rem; color:var(--text3); font-weight:600; transition:color .3s; }
+.svc-card:hover .svc-more { color:var(--lime); }
+
+/* ─────────────────────────────────
+   ABOUT
+───────────────────────────────── */
+#about { background:var(--bg2); }
+.about-2col { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; margin-bottom:3rem; }
+.about-body p { font-size:.97rem; color:var(--text2); line-height:2.05; margin-bottom:1.1rem; }
+
+.vm-stack { display:grid; gap:1.15rem; }
+.vm-box {
+  background:rgba(10,22,6,.85); border:1px solid var(--border);
+  border-radius:16px; padding:1.75rem;
+  border-right:3px solid var(--sage);
+  position:relative; overflow:hidden; transition:border-color .3s;
+}
+.vm-box::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(82,168,42,.05),transparent);
+  opacity:0; transition:opacity .3s;
+}
+.vm-box:hover { border-color:rgba(82,168,42,.4); }
+.vm-box:hover::before { opacity:1; }
+.vm-box h4 { font-family:'Tajawal',sans-serif; font-size:1.08rem; font-weight:700; color:var(--white); margin-bottom:.65rem; }
+.vm-box p  { font-size:.87rem; color:var(--text2); line-height:1.85; }
+
+.goals-box {
+  background:linear-gradient(135deg,rgba(16,32,8,.96),rgba(10,22,6,.96));
+  border:1px solid var(--border); border-radius:28px;
+  padding:2.8rem; position:relative; overflow:hidden; margin-bottom:3rem;
+}
+.goals-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--sage),var(--lime),transparent);
+}
+.goals-box h3 { font-family:'Tajawal',sans-serif; font-size:1.45rem; font-weight:700; color:var(--white); margin-bottom:1.8rem; }
+.goals-list { display:grid; grid-template-columns:1fr 1fr; gap:.85rem 3rem; list-style:none; }
+.goals-list li { display:flex; align-items:flex-start; gap:10px; font-size:.89rem; color:var(--text2); line-height:1.7; }
+.goals-list li::before {
+  content:'✓'; min-width:21px; height:21px;
+  background:rgba(82,168,42,.14); border:1px solid rgba(82,168,42,.3);
+  border-radius:6px; display:flex; align-items:center; justify-content:center;
+  font-size:.68rem; font-weight:700; color:var(--lime); flex-shrink:0; margin-top:1px;
+}
+
+.vals-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.15rem; }
+.val-card {
+  background:rgba(10,22,6,.75); border:1px solid var(--border);
+  border-radius:20px; padding:1.75rem; text-align:center;
+  transition:transform .38s cubic-bezier(.22,1,.36,1), box-shadow .38s, border-color .38s, background .38s;
+  cursor:none;
+}
+.val-card:hover { border-color:var(--border2); transform:translateY(-5px); box-shadow:0 18px 46px rgba(0,0,0,.42); background:rgba(16,32,8,.92); }
+.val-ico { font-size:1.9rem; margin-bottom:.85rem; }
+.val-card h4 { font-family:'Tajawal',sans-serif; font-weight:700; color:var(--white); margin-bottom:.45rem; font-size:.97rem; }
+.val-card p  { font-size:.82rem; color:var(--text2); line-height:1.72; }
+
+/* ─────────────────────────────────
+   MEMBERS
+───────────────────────────────── */
+#members { background:var(--bg); }
+.sub-title {
+  font-family:'Tajawal',sans-serif; font-size:1.2rem; font-weight:700;
+  color:var(--text); margin:2.8rem 0 1.4rem;
+  display:flex; align-items:center; gap:12px;
+}
+.sub-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--border2),transparent); }
+
+.board-grid   { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; }
+.found-grid   { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+.partner-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.15rem; }
+
+.mem-card {
+  background:rgba(10,22,6,.85); border:1px solid var(--border);
+  border-radius:22px; padding:1.9rem 1.4rem; text-align:center;
+  transition:transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s, border-color .4s;
+  cursor:none; position:relative; overflow:hidden;
+}
+.mem-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:65px;
+  background:linear-gradient(to top,rgba(53,122,22,.08),transparent);
+  opacity:0; transition:opacity .35s;
+}
+.mem-card:hover { transform:translateY(-8px); border-color:var(--border2); box-shadow:0 22px 56px rgba(0,0,0,.52); }
+.mem-card:hover::after { opacity:1; }
+.mem-av {
+  width:76px; height:76px; margin:0 auto 1.1rem;
+  background:linear-gradient(135deg,var(--green),var(--surface));
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:1.9rem; border:2px solid var(--border);
+  box-shadow:0 0 18px rgba(82,168,42,.2);
+  transition:border-color .3s, box-shadow .3s;
+}
+.mem-card:hover .mem-av { border-color:var(--border2); box-shadow:0 0 28px rgba(82,168,42,.38); }
+.mem-name { font-family:'Tajawal',sans-serif; font-size:.98rem; font-weight:700; color:var(--white); margin-bottom:5px; }
+.mem-role {
+  display:inline-block;
+  background:rgba(82,168,42,.1); border:1px solid rgba(82,168,42,.22);
+  color:var(--lime); font-size:.71rem; font-weight:700;
+  padding:3px 11px; border-radius:50px; margin-bottom:.75rem;
+}
+.mem-bio { font-size:.81rem; color:var(--text2); line-height:1.7; }
+
+.par-card {
+  background:rgba(10,22,6,.85); border:1px solid var(--border);
+  border-radius:15px; padding:1.5rem;
+  display:flex; align-items:flex-start; gap:.95rem;
+  transition:transform .35s cubic-bezier(.22,1,.36,1), border-color .35s, background .35s, box-shadow .35s;
+  cursor:none;
+}
+.par-card:hover { border-color:var(--border2); transform:translateX(-4px); background:rgba(16,32,8,.92); box-shadow:0 8px 32px rgba(0,0,0,.4); }
+.par-ico {
+  width:44px; height:44px; flex-shrink:0;
+  background:rgba(53,122,22,.13); border:1px solid rgba(82,168,42,.22);
+  border-radius:11px; display:flex; align-items:center; justify-content:center;
+  font-size:1.35rem; transition:background .3s, border-color .3s;
+}
+.par-card:hover .par-ico { background:rgba(53,122,22,.24); border-color:rgba(82,168,42,.38); }
+.par-card h4 { font-family:'Tajawal',sans-serif; font-weight:700; color:var(--white); font-size:.9rem; margin-bottom:.35rem; }
+.par-card p  { font-size:.81rem; color:var(--text2); line-height:1.7; }
+
+/* ─────────────────────────────────
+   PROJECTS
+───────────────────────────────── */
+#projects { background:var(--bg2); }
+.proj-list { display:grid; gap:1.15rem; }
+.proj {
+  background:rgba(10,22,6,.85); border:1px solid var(--border);
+  border-radius:22px; padding:1.9rem 2.4rem;
+  display:grid; grid-template-columns:65px 1fr 105px;
+  align-items:center; gap:2rem;
+  transition:transform .4s cubic-bezier(.22,1,.36,1), border-color .4s, box-shadow .4s;
+  position:relative; overflow:hidden; cursor:none;
+}
+.proj::before {
+  content:''; position:absolute;
+  right:0; top:0; bottom:0; width:3px;
+  background:linear-gradient(180deg,var(--sage),var(--lime));
+  transform:scaleY(0); transform-origin:bottom;
+  transition:transform .42s cubic-bezier(.22,1,.36,1);
+}
+.proj::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,rgba(82,168,42,.04),transparent);
+  opacity:0; transition:opacity .4s;
+}
+.proj:hover { transform:translateX(-6px); border-color:var(--border2); box-shadow:0 14px 46px rgba(0,0,0,.5); }
+.proj:hover::before { transform:scaleY(1); }
+.proj:hover::after  { opacity:1; }
+.proj-n {
+  font-family:'Tajawal',sans-serif; font-size:2.7rem; font-weight:900;
+  color:rgba(82,168,42,.1); line-height:1; text-align:center;
+  transition:color .35s;
+}
+.proj:hover .proj-n { color:rgba(82,168,42,.2); }
+.proj h3 { font-family:'Tajawal',sans-serif; font-size:1.12rem; font-weight:700; color:var(--white); margin-bottom:.45rem; }
+.proj p  { font-size:.87rem; color:var(--text2); line-height:1.8; margin-bottom:.85rem; }
+.tags { display:flex; gap:.55rem; flex-wrap:wrap; }
+.tag {
+  display:inline-flex; align-items:center; gap:4px;
+  background:rgba(16,32,8,.9); border:1px solid var(--border);
+  color:var(--text2); font-size:.72rem; font-weight:600;
+  padding:4px 9px; border-radius:50px;
+}
+.tag.on { background:rgba(82,168,42,.11); border-color:rgba(82,168,42,.28); color:var(--lime); }
+.proj-kpi { text-align:center; }
+.kn {
+  font-family:'Tajawal',sans-serif; font-size:1.65rem; font-weight:900;
+  background:linear-gradient(135deg,var(--lime),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  line-height:1;
+}
+.kl { font-size:.73rem; color:var(--text3); margin-top:3px; }
+
+/* ─────────────────────────────────
+   CONTACT
+───────────────────────────────── */
+#contact { background:var(--bg); }
+.contact-grid { display:grid; grid-template-columns:1fr 1.55fr; gap:3rem; align-items:start; }
+.cinfo {
+  display:flex; gap:.9rem; align-items:flex-start;
+  padding:1.35rem; background:rgba(10,22,6,.85);
+  border:1px solid var(--border); border-radius:14px;
+  margin-bottom:.85rem; transition:transform .3s, border-color .3s, background .3s;
+  cursor:none;
+}
+.cinfo:hover { border-color:var(--border2); transform:translateX(-3px); background:rgba(16,32,8,.92); }
+.cinfo-ico {
+  width:40px; height:40px; flex-shrink:0;
+  background:rgba(53,122,22,.13); border:1px solid rgba(82,168,42,.22);
+  border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.15rem;
+}
+.cinfo h4  { font-weight:700; color:var(--white); font-size:.87rem; margin-bottom:3px; }
+.cinfo p   { font-size:.81rem; color:var(--text2); line-height:1.65; }
+.social-box {
+  background:linear-gradient(135deg,rgba(16,32,8,.92),rgba(10,22,6,.97));
+  border:1px solid var(--border); border-radius:14px;
+  padding:1.4rem; margin-top:.85rem;
+}
+.social-box h4 { font-size:.77rem; color:var(--text3); font-weight:600; margin-bottom:.9rem; }
+.soc-links { display:flex; gap:.65rem; flex-wrap:wrap; }
+.soc-btn {
+  background:rgba(255,255,255,.06); color:var(--text);
+  border:1px solid var(--border); padding:7px 14px;
+  border-radius:8px; font-size:.79rem; font-weight:600;
+  text-decoration:none; cursor:none; transition:all .24s;
+}
+.soc-btn:hover { background:rgba(82,168,42,.15); border-color:var(--border2); color:var(--white); transform:translateY(-2px); }
+
+.form-box {
+  background:rgba(10,22,6,.85); border:1px solid var(--border);
+  border-radius:28px; padding:2.7rem;
+  position:relative; overflow:hidden;
+}
+.form-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--sage),var(--lime),transparent);
+}
+.form-box h3 { font-family:'Tajawal',sans-serif; font-size:1.35rem; font-weight:700; color:var(--white); margin-bottom:1.9rem; }
+.f2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.fg { margin-bottom:1rem; }
+.fg label { display:block; font-size:.81rem; font-weight:600; color:var(--text2); margin-bottom:5px; }
+.fg input, .fg textarea {
+  width:100%; padding:11px 13px;
+  background:rgba(16,32,8,.75); border:1.5px solid var(--border);
+  border-radius:10px; font-family:'Cairo',sans-serif; font-size:.89rem;
+  color:var(--text); transition:border-color .25s, background .25s, box-shadow .25s; outline:none;
+}
+.fg input::placeholder, .fg textarea::placeholder { color:var(--text3); }
+.fg input:focus, .fg textarea:focus {
+  border-color:rgba(82,168,42,.55); background:rgba(16,32,8,.97);
+  box-shadow:0 0 0 3px rgba(82,168,42,.08);
+}
+.fg textarea { resize:vertical; min-height:108px; }
+.f-btn {
+  width:100%; background:linear-gradient(135deg,var(--green),var(--sage));
+  color:var(--white); padding:13px; border:none; border-radius:12px;
+  font-family:'Cairo',sans-serif; font-size:.97rem; font-weight:700;
+  cursor:none; transition:all .3s; margin-top:.4rem;
+  position:relative; overflow:hidden;
+  box-shadow:0 0 22px rgba(82,168,42,.3);
+}
+.f-btn::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.1),transparent); opacity:0; transition:opacity .3s; }
+.f-btn:hover::before { opacity:1; }
+.f-btn:hover { transform:translateY(-2px); box-shadow:0 0 38px rgba(82,168,42,.52), 0 6px 22px rgba(0,0,0,.42); }
+.f-btn:disabled { opacity:.6; transform:none; cursor:not-allowed; }
+
+/* ─────────────────────────────────
+   FOOTER
+───────────────────────────────── */
+footer {
+  background:var(--bg2); border-top:1px solid var(--border);
+  padding:2.4rem 3.5rem;
+  display:flex; align-items:center; justify-content:space-between; gap:2rem;
+}
+.foot-brand { display:flex; align-items:center; gap:11px; }
+.foot-logo {
+  width:34px; height:34px; background:rgba(53,122,22,.22);
+  border:1px solid var(--border); border-radius:9px;
+  display:flex; align-items:center; justify-content:center; font-size:15px;
+}
+.foot-name { font-family:'Tajawal',sans-serif; font-weight:700; color:var(--text); font-size:.86rem; }
+.foot-loc  { font-size:.7rem; color:var(--text3); margin-top:1px; }
+.foot-copy { font-size:.79rem; color:var(--text3); }
+.foot-tag  { font-size:.79rem; color:var(--lime); font-weight:500; }
+
+/* ─── TOAST ─── */
+#toast {
+  position:fixed; bottom:2.4rem; left:50%;
+  transform:translateX(-50%) translateY(110px);
+  background:rgba(16,32,8,.97); border:1px solid rgba(82,168,42,.42);
+  backdrop-filter:blur(18px);
+  color:var(--text); padding:13px 26px; border-radius:50px;
+  font-weight:600; font-size:.89rem;
+  box-shadow:0 18px 48px rgba(0,0,0,.55), 0 0 28px rgba(82,168,42,.14);
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+  z-index:9999; display:flex; align-items:center; gap:9px; white-space:nowrap;
+}
+#toast.show { transform:translateX(-50%) translateY(0); }
+
+/* ─────────────────────────────────
+   RESPONSIVE
+───────────────────────────────── */
+@media(max-width:1100px) {
+  .hero-wrap { grid-template-columns:1fr; }
+  .hero-stats { display:none; }
+  .about-2col { grid-template-columns:1fr; gap:2.5rem; }
+  .board-grid { grid-template-columns:repeat(2,1fr); }
+  .svc-grid   { grid-template-columns:repeat(2,1fr); }
+  .contact-grid { grid-template-columns:1fr; }
+  #dots { display:none; }
+}
+@media(max-width:760px) {
+  #nav { padding:0 1.4rem; }
+  .nav-links { display:none; }
+  .nav-toggle { display:block; }
+  .section-wrap { padding:70px 1.4rem; }
+  .hero-wrap { padding:110px 1.4rem 70px; }
+  .hero-h1 { font-size:2.6rem; }
+  .sh-title { font-size:2rem; }
+  .svc-grid, .found-grid, .partner-grid, .vals-grid { grid-template-columns:1fr; }
+  .board-grid { grid-template-columns:1fr; }
+  .goals-list { grid-template-columns:1fr; }
+  .proj { grid-template-columns:1fr; gap:.8rem; }
+  .proj-n { display:none; }
+  .f2 { grid-template-columns:1fr; }
+  footer { flex-direction:column; text-align:center; padding:1.8rem 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div id="bar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-brand" href="#hero">
+    <div class="nav-logo">🌿</div>
+    <div>
+      <div class="nav-title">جمعية الريادة والابتكار الزراعي</div>
+      <div class="nav-sub">نحو مستقبل زراعي مستدام</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero"     class="nav-link" data-sec="hero">الرئيسية</a></li>
+    <li><a href="#services" class="nav-link" data-sec="services">خدماتنا</a></li>
+    <li><a href="#about"    class="nav-link" data-sec="about">من نحن</a></li>
+    <li><a href="#members"  class="nav-link" data-sec="members">الأعضاء</a></li>
+    <li><a href="#projects" class="nav-link" data-sec="projects">المبادرات</a></li>
+    <li><a href="#contact"  class="nav-link nav-cta" data-sec="contact">تواصل معنا</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleMob()" aria-label="القائمة">☰</button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobNav">
+  <a href="#hero"     onclick="closeMob()">🏠 الرئيسية</a>
+  <a href="#services" onclick="closeMob()">⚡ خدماتنا</a>
+  <a href="#about"    onclick="closeMob()">👥 من نحن</a>
+  <a href="#members"  onclick="closeMob()">🌟 الأعضاء</a>
+  <a href="#projects" onclick="closeMob()">💡 المبادرات</a>
+  <a href="#contact"  onclick="closeMob()">✉️ تواصل معنا</a>
+</div>
+
+<!-- Side Dots -->
+<div id="dots">
+  <button class="dot active" onclick="scrollTo2('hero')"     title="الرئيسية"></button>
+  <button class="dot"        onclick="scrollTo2('services')" title="خدماتنا"></button>
+  <button class="dot"        onclick="scrollTo2('about')"    title="من نحن"></button>
+  <button class="dot"        onclick="scrollTo2('members')"  title="الأعضاء"></button>
+  <button class="dot"        onclick="scrollTo2('projects')" title="المبادرات"></button>
+  <button class="dot"        onclick="scrollTo2('contact')"  title="تواصل معنا"></button>
+</div>
+
+<!-- ════════════ HERO ════════════ -->
+<section id="hero">
+  <div class="hero-canvas"></div>
+  <div class="grain"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="hero-grid-lines">
+    <svg viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice">
+      <line x1="0" y1="350" x2="1400" y2="350" stroke="#52a82a" stroke-width=".6"/>
+      <line x1="700" y1="0" x2="700" y2="700" stroke="#52a82a" stroke-width=".6"/>
+      <circle cx="700" cy="350" r="220" fill="none" stroke="#52a82a" stroke-width=".5"/>
+      <circle cx="700" cy="350" r="370" fill="none" stroke="#52a82a" stroke-width=".35"/>
+      <circle cx="700" cy="350" r="520" fill="none" stroke="#52a82a" stroke-width=".2"/>
+    </svg>
+  </div>
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="badge-dot"></div>تأسست عام ٢٠٢٥</div>
+      <h1 class="hero-h1">نبني<br><em>مستقبل الزراعة</em><br>معاً</h1>
+      <p class="hero-p">منصة رائدة لتطوير القطاع الزراعي من خلال الابتكار والريادة والتعاون المجتمعي — نمكّن المزارعين ورواد الأعمال لبناء غدٍ أكثر استدامة وازدهاراً.</p>
+      <div class="hero-btns">
+        <a href="#about" class="btn-glow">اكتشف الجمعية <div class="btn-arr">←</div></a>
+        <a href="#projects" class="btn-ghost">استعرض المبادرات</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-ico">🌱</div><div class="hstat-num" data-target="150">0</div><div class="hstat-lbl">عضو نشط</div></div>
+      <div class="hstat feat"><div class="hstat-ico">💡</div><div class="hstat-num" data-target="25">0</div><div class="hstat-lbl">مبادرة ومشروع</div></div>
+      <div class="hstat feat"><div class="hstat-ico">🤝</div><div class="hstat-num" data-target="15">0</div><div class="hstat-lbl">شريك استراتيجي</div></div>
+      <div class="hstat"><div class="hstat-ico">🏆</div><div class="hstat-num">٢٠٢٥</div><div class="hstat-lbl">سنة التأسيس</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- ════════════ SERVICES ════════════ -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-tag reveal">ما نقدمه</div>
+      <h2 class="sh-title reveal d1">محاور <span>عملنا</span></h2>
+      <p class="sh-desc reveal d2">نعمل على تطوير القطاع الزراعي عبر ستة محاور رئيسية متكاملة تشمل الابتكار والتدريب والشراكة</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal d1"><div class="svc-ico">🌱</div><h3>الزراعة المستدامة</h3><p>نعمل على تعزيز الممارسات الزراعية المستدامة التي تحافظ على البيئة وتحقق الاستدامة الاقتصادية للمزارعين.</p><div class="svc-more">اقرأ المزيد ←</div></div>
+      <div class="svc-card reveal d2"><div class="svc-ico">💡</div><h3>الابتكار التكنولوجي</h3><p>ندعم استخدام التكنولوجيا الحديثة في الزراعة من خلال الزراعة الذكية والأتمتة والحلول الرقمية المتقدمة.</p><div class="svc-more">اقرأ المزيد ←</div></div>
+      <div class="svc-card reveal d3"><div class="svc-ico">🎓</div><h3>التدريب والتطوير</h3><p>نقدم برامج تدريبية وورش عمل احترافية لتطوير مهارات المزارعين ورواد الأعمال الزراعيين.</p><div class="svc-more">اقرأ المزيد ←</div></div>
+      <div class="svc-card reveal d4"><div class="svc-ico">🤝</div><h3>الشراكات الاستراتيجية</h3><p>نبني شراكات فعالة مع المؤسسات الحكومية والخاصة لدعم القطاع الزراعي وتطويره نحو آفاق أوسع.</p><div class="svc-more">اقرأ المزيد ←</div></div>
+      <div class="svc-card reveal d5"><div class="svc-ico">🌍</div><h3>التوعية المجتمعية</h3><p>ننشر الوعي حول أهمية الزراعة المستدامة والأمن الغذائي من خلال برامج توعوية متنوعة وفعّالة.</p><div class="svc-more">اقرأ المزيد ←</div></div>
+      <div class="svc-card reveal d6"><div class="svc-ico">📊</div><h3>البحث والتطوير</h3><p>ندعم الأبحاث والدراسات العلمية التي تساهم في تطوير القطاع الزراعي وحل التحديات المعاصرة.</p><div class="svc-more">اقرأ المزيد ←</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- ════════════ ABOUT ════════════ -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-tag reveal">هويتنا</div>
+      <h2 class="sh-title reveal d1">من <span>نحن</span></h2>
+      <p class="sh-desc reveal d2">تعرّف على جمعيتنا ورؤيتنا الطموحة لمستقبل الزراعة</p>
+    </div>
+    <div class="about-2col">
+      <div class="about-body reveal">
+        <p>جمعية الريادة والابتكار الزراعي هي منظمة غير ربحية تأسست في عام ٢٠٢٥ بهدف تطوير القطاع الزراعي من خلال الابتكار والريادة والممارسات المستدامة.</p>
+        <p>نؤمن بأن الزراعة هي أساس الأمن الغذائي والاستقرار الاقتصادي، ونعمل على تمكين المزارعين ورواد الأعمال الزراعيين من خلال توفير المعرفة والأدوات والدعم اللازم لتحقيق النجاح والاستدامة.</p>
+        <p>من خلال مبادراتنا وبرامجنا المتنوعة، نسعى إلى بناء مجتمع زراعي قوي ومبتكر يواكب التطورات العالمية ويحافظ على التراث الزراعي المحلي.</p>
+      </div>
+      <div class="vm-stack reveal-left d2">
+        <div class="vm-box"><h4>🎯 رؤيتنا</h4><p>أن نكون المنصة الرائدة إقليمياً في تعزيز الابتكار والريادة الزراعية، ونساهم في بناء قطاع زراعي مستدام ومزدهر يحقق الأمن الغذائي ويدعم التنمية الاقتصادية.</p></div>
+        <div class="vm-box"><h4>🚀 رسالتنا</h4><p>تمكين المزارعين ورواد الأعمال من خلال توفير المعرفة والتدريب والدعم التقني، وتعزيز استخدام التكنولوجيا الحديثة والممارسات المستدامة في الزراعة.</p></div>
+      </div>
+    </div>
+
+    <div class="goals-box reveal">
+      <h3>📋 أهدافنا الاستراتيجية</h3>
+      <ul class="goals-list">
+        <li>تعزيز الابتكار والريادة في القطاع الزراعي</li>
+        <li>دعم المزارعين الشباب ورواد الأعمال الزراعيين</li>
+        <li>نشر الوعي حول الممارسات الزراعية المستدامة</li>
+        <li>توفير التدريب والتطوير المهني للعاملين في القطاع</li>
+        <li>بناء شبكة من الشراكات الاستراتيجية لدعم القطاع</li>
+        <li>تشجيع استخدام التكنولوجيا الحديثة في الزراعة</li>
+        <li>المساهمة في تحقيق الأمن الغذائي والاستدامة البيئية</li>
+        <li>تطوير سياسات زراعية فعّالة ومستدامة</li>
+      </ul>
+    </div>
+
+    <div class="sh" style="margin-top:0">
+      <div class="sh-tag reveal">ما يميزنا</div>
+      <h2 class="sh-title reveal d1" style="font-size:2rem;">قيمنا <span>ومبادئنا</span></h2>
+    </div>
+    <div class="vals-grid">
+      <div class="val-card reveal d1"><div class="val-ico">💡</div><h4>الابتكار</h4><p>نؤمن بقوة الابتكار في إحداث التغيير الإيجابي في القطاع الزراعي</p></div>
+      <div class="val-card reveal d2"><div class="val-ico">🌿</div><h4>الاستدامة</h4><p>نلتزم بالممارسات المستدامة التي تحافظ على البيئة للأجيال القادمة</p></div>
+      <div class="val-card reveal d3"><div class="val-ico">🤝</div><h4>الشراكة</h4><p>نبني شراكات قوية مع جميع الأطراف المعنية لتحقيق أهدافنا المشتركة</p></div>
+      <div class="val-card reveal d4"><div class="val-ico">⭐</div><h4>التميز</h4><p>نسعى للتميز في كل ما نقدمه من خدمات وبرامج لمجتمعنا</p></div>
+      <div class="val-card reveal d5"><div class="val-ico">🔍</div><h4>الشفافية</h4><p>نعمل بشفافية كاملة في جميع أنشطتنا ومشاريعنا</p></div>
+      <div class="val-card reveal d6"><div class="val-ico">💪</div><h4>التمكين</h4><p>نمكّن المزارعين ورواد الأعمال من تحقيق إمكاناتهم الكاملة</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- ════════════ MEMBERS ════════════ -->
+<section id="members">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-tag reveal">فريقنا</div>
+      <h2 class="sh-title reveal d1">الأعضاء <span>والشركاء</span></h2>
+      <p class="sh-desc reveal d2">فريق متميز من الخبراء والمتخصصين يقود مسيرة التغيير الزراعي</p>
+    </div>
+
+    <div class="sub-title reveal">👥 مجلس الإدارة</div>
+    <div class="board-grid">
+      <div class="mem-card reveal d1"><div class="mem-av">👤</div><div class="mem-name">د. أحمد محمود</div><div class="mem-role">رئيس مجلس الإدارة</div><p class="mem-bio">خبير في الزراعة المستدامة مع ٢٠ عاماً من الخبرة في تطوير القطاع الزراعي</p></div>
+      <div class="mem-card reveal d2"><div class="mem-av">👤</div><div class="mem-name">م. فاطمة العلي</div><div class="mem-role">نائب رئيس مجلس الإدارة</div><p class="mem-bio">متخصصة في التكنولوجيا الزراعية والزراعة الذكية وحلول الري الحديثة</p></div>
+      <div class="mem-card reveal d3"><div class="mem-av">👤</div><div class="mem-name">د. محمد حسن</div><div class="mem-role">أمين السر</div><p class="mem-bio">باحث في مجال الأمن الغذائي والتنمية الزراعية المستدامة</p></div>
+      <div class="mem-card reveal d4"><div class="mem-av">👤</div><div class="mem-name">أ. سارة خالد</div><div class="mem-role">أمين الصندوق</div><p class="mem-bio">خبيرة في الإدارة المالية للمشاريع الزراعية والاستثمار الزراعي</p></div>
+    </div>
+
+    <div class="sub-title reveal">🌟 الأعضاء المؤسسون</div>
+    <div class="found-grid">
+      <div class="mem-card reveal d1"><div class="mem-av">👤</div><div class="mem-name">د. عمر السيد</div><div class="mem-role">عضو مؤسس</div><p class="mem-bio">رائد أعمال زراعي ومستثمر في المشاريع الزراعية المبتكرة</p></div>
+      <div class="mem-card reveal d2"><div class="mem-av">👤</div><div class="mem-name">م. ليلى أحمد</div><div class="mem-role">عضو مؤسس</div><p class="mem-bio">مهندسة زراعية متخصصة في إدارة الموارد المائية والري الذكي</p></div>
+      <div class="mem-card reveal d3"><div class="mem-av">👤</div><div class="mem-name">د. يوسف الكريم</div><div class="mem-role">عضو مؤسس</div><p class="mem-bio">خبير في سلاسل الإمداد الزراعية والتسويق الزراعي الدولي</p></div>
+    </div>
+
+    <div class="sub-title reveal">🤝 شركاؤنا الاستراتيجيون</div>
+    <div class="partner-grid">
+      <div class="par-card reveal d1"><div class="par-ico">🏛️</div><div><h4>وزارة الزراعة</h4><p>شراكة استراتيجية لدعم المبادرات الزراعية الوطنية وتطوير السياسات</p></div></div>
+      <div class="par-card reveal d2"><div class="par-ico">🎓</div><div><h4>الجامعات الزراعية</h4><p>التعاون في البحث العلمي والتدريب وتطوير الكوادر الزراعية</p></div></div>
+      <div class="par-card reveal d3"><div class="par-ico">🏢</div><div><h4>القطاع الخاص</h4><p>شراكات مع الشركات الرائدة لتوفير التمويل والتكنولوجيا للمشاريع</p></div></div>
+      <div class="par-card reveal d4"><div class="par-ico">🌍</div><div><h4>المنظمات الدولية</h4><p>التعاون مع المنظمات الإقليمية والدولية لتبادل الخبرات والممارسات</p></div></div>
+      <div class="par-card reveal d5"><div class="par-ico">🏦</div><div><h4>المؤسسات المالية</h4><p>شراكات مع البنوك ومؤسسات التمويل لدعم رواد الأعمال الزراعيين</p></div></div>
+      <div class="par-card reveal d6"><div class="par-ico">📡</div><div><h4>شركات التكنولوجيا</h4><p>التعاون في تطوير حلول تقنية مبتكرة للقطاع الزراعي</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- ════════════ PROJECTS ════════════ -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-tag reveal">عملنا الميداني</div>
+      <h2 class="sh-title reveal d1">مبادراتنا <span>ومشاريعنا</span></h2>
+      <p class="sh-desc reveal d2">سبعة مشاريع ومبادرات نشطة تحدث فارقاً حقيقياً في القطاع الزراعي</p>
+    </div>
+    <div class="proj-list">
+      <div class="proj reveal d1"><div class="proj-n">01</div><div><h3>🌱 برنامج تدريب المزارعين الشباب</h3><p>برنامج تدريبي شامل يستهدف المزارعين الشباب لتطوير مهاراتهم في الزراعة الحديثة والإدارة الزراعية، يتضمن ورش عمل عملية وزيارات ميدانية ومتابعة مستمرة.</p><div class="tags"><span class="tag">📅 بدأ ٢٠٢١</span><span class="tag on">✅ نشط</span></div></div><div class="proj-kpi"><div class="kn">500+</div><div class="kl">مزارع مستفيد</div></div></div>
+      <div class="proj reveal d2"><div class="proj-n">02</div><div><h3>💡 مبادرة الزراعة الذكية</h3><p>مبادرة لتعزيز استخدام التكنولوجيا الحديثة في الزراعة من خلال توفير حلول الزراعة الذكية وأنظمة الري الآلي والمراقبة الإلكترونية للمحاصيل.</p><div class="tags"><span class="tag">📅 بدأ ٢٠٢٢</span><span class="tag on">✅ نشط</span></div></div><div class="proj-kpi"><div class="kn">150</div><div class="kl">مزرعة مشاركة</div></div></div>
+      <div class="proj reveal d3"><div class="proj-n">03</div><div><h3>🏆 مسابقة الابتكار الزراعي السنوية</h3><p>مسابقة سنوية تستهدف رواد الأعمال والمبتكرين لعرض أفكارهم ومشاريعهم المبتكرة، مع دعم مالي وفني للفائزين لتحويل أفكارهم إلى مشاريع قائمة.</p><div class="tags"><span class="tag">📅 منذ ٢٠٢٠</span><span class="tag on">✅ نشط</span></div></div><div class="proj-kpi"><div class="kn">100K</div><div class="kl">دينار جوائز</div></div></div>
+      <div class="proj reveal d4"><div class="proj-n">04</div><div><h3>🌍 مشروع الزراعة المستدامة</h3><p>مشروع يهدف إلى نشر ممارسات الزراعة المستدامة والعضوية بين المزارعين، مع التركيز على الحفاظ على التربة وترشيد استخدام المياه وتقليل المبيدات الكيميائية.</p><div class="tags"><span class="tag">📅 بدأ ٢٠٢١</span><span class="tag on">✅ نشط</span></div></div><div class="proj-kpi"><div class="kn">5K</div><div class="kl">دونم مستهدف</div></div></div>
+      <div class="proj reveal d5"><div class="proj-n">05</div><div><h3>📚 برنامج التوعية المجتمعية</h3><p>برنامج توعوي يستهدف المجتمع المحلي لنشر الوعي حول أهمية الزراعة المستدامة والأمن الغذائي، يتضمن ندوات وحملات إعلامية واسعة النطاق.</p><div class="tags"><span class="tag">📅 بدأ ٢٠٢٠</span><span class="tag on">✅ نشط</span></div></div><div class="proj-kpi"><div class="kn">10K+</div><div class="kl">حضور فعلي</div></div></div>
+      <div class="proj reveal d6"><div class="proj-n">06</div><div><h3>🤝 شبكة دعم رواد الأعمال الزراعيين</h3><p>منصة لربط رواد الأعمال الزراعيين مع الخبراء والمستثمرين والموردين، مع توفير الإرشاد والتدريب والدعم الفني الكامل.</p><div class="tags"><span class="tag">📅 بدأ ٢٠٢٢</span><span class="tag on">✅ نشط</span></div></div><div class="proj-kpi"><div class="kn">75</div><div class="kl">مشروع مدعوم</div></div></div>
+      <div class="proj reveal d7"><div class="proj-n">07</div><div><h3>🔬 مركز الأبحاث والتطوير الزراعي</h3><p>مركز متخصص يجري أبحاث ودراسات في مجالات الزراعة المختلفة بالتعاون مع الجامعات والمراكز البحثية لتطوير حلول عملية للتحديات المحلية.</p><div class="tags"><span class="tag">📅 بدأ ٢٠٢٣</span><span class="tag on">✅ نشط</span></div></div><div class="proj-kpi"><div class="kn">15</div><div class="kl">دراسة منجزة</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="sh">
+      <div class="sh-tag reveal">نسعد بتواصلكم</div>
+      <h2 class="sh-title reveal d1">تواصل <span>معنا</span></h2>
+      <p class="sh-desc reveal d2">لأي استفسار أو اقتراح أو رغبة في الانضمام — فريقنا دائماً جاهز</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="cinfo"><div class="cinfo-ico">📱</div><div><h4>الهاتف</h4><p>+962 6 123 4567<br>+962 79 123 4567</p></div></div>
+        <div class="cinfo"><div class="cinfo-ico">✉️</div><div><h4>البريد الإلكتروني</h4><p>info@agri-innovation.org<br>contact@agri-innovation.org</p></div></div>
+        <div class="cinfo"><div class="cinfo-ico">📍</div><div><h4>العنوان</h4><p>شارع الجامعة، مبنى الابتكار الزراعي<br>إربد، الأردن — ٢١١١٠</p></div></div>
+        <div class="cinfo"><div class="cinfo-ico">🕐</div><div><h4>ساعات العمل</h4><p>الأحد – الخميس: ٨:٠٠ ص – ٤:٠٠ م<br>الجمعة والسبت: مغلق</p></div></div>
+        <div class="social-box">
+          <h4>تابعنا على وسائل التواصل الاجتماعي</h4>
+          <div class="soc-links">
+            <a href="#" class="soc-btn">Facebook</a>
+            <a href="#" class="soc-btn">Twitter</a>
+            <a href="#" class="soc-btn">Instagram</a>
+            <a href="#" class="soc-btn">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="form-box reveal d2">
+        <h3>✉️ أرسل لنا رسالة</h3>
+        <form id="cForm" onsubmit="sendForm(event)">
+          <div class="f2">
+            <div class="fg"><label>الاسم الكامل *</label><input type="text" id="fn" required placeholder="أدخل اسمك الكامل"></div>
+            <div class="fg"><label>رقم الهاتف</label><input type="tel" id="fp" placeholder="+962 XX XXX XXXX"></div>
+          </div>
+          <div class="fg"><label>البريد الإلكتروني *</label><input type="email" id="fe" required placeholder="example@email.com"></div>
+          <div class="fg"><label>الموضوع *</label><input type="text" id="fs" required placeholder="موضوع رسالتك"></div>
+          <div class="fg"><label>الرسالة *</label><textarea id="fm" required placeholder="اكتب رسالتك هنا..."></textarea></div>
+          <button type="submit" class="f-btn" id="fBtn">إرسال الرسالة ←</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">
+    <div class="foot-logo">🌿</div>
+    <div><div class="foot-name">جمعية الريادة والابتكار الزراعي</div><div class="foot-loc">إربد، الأردن</div></div>
+  </div>
+  <div class="foot-copy">© ٢٠٢٦ جمعية الريادة والابتكار الزراعي — جميع الحقوق محفوظة</div>
+  <div class="foot-tag">نحو مستقبل زراعي مستدام 🌾</div>
+</footer>
+
+<div id="toast"><span id="ti">✅</span><span id="tm">تم الإرسال!</span></div>
+
+<script>
+/* ── CURSOR ── */
+const C=document.getElementById('cur'), R=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.left=mx+'px';C.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;R.style.left=rx+'px';R.style.top=ry+'px';requestAnimationFrame(loop);})();
+
+/* ── SCROLL PROGRESS + NAV ACTIVE ── */
+const secs = ['hero','services','about','members','projects','contact'];
+const navLinks = document.querySelectorAll('.nav-link');
+const dots     = document.querySelectorAll('.dot');
+
+function onScroll(){
+  const s = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('bar').style.width = (h>0 ? s/h*100 : 0)+'%';
+  document.getElementById('nav').classList.toggle('solid', s > 40);
+
+  /* active section detection */
+  let active = 0;
+  secs.forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= 120) active = i;
+  });
+  navLinks.forEach((a,i)=>a.classList.toggle('active', i===active));
+  dots.forEach((d,i)=>d.classList.toggle('active', i===active));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ── SCROLL TO HELPER ── */
+function scrollTo2(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* ── INTERSECTION OBSERVER REVEAL ── */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-scale').forEach(el=>io.observe(el));
+
+/* ── COUNTER ANIMATION (triggered once hero is in view) ── */
+let counted = false;
+const heroIO = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting && !counted){
+    counted = true;
+    document.querySelectorAll('[data-target]').forEach(el=>{
+      const target = +el.dataset.target;
+      let n=0; const step=Math.max(1,Math.ceil(target/50));
+      const iv=setInterval(()=>{
+        n=Math.min(n+step,target);
+        el.textContent=n+(target>=10?'+':'');
+        if(n>=target)clearInterval(iv);
+      },28);
+    });
+  }
+},{threshold:.3});
+heroIO.observe(document.getElementById('hero'));
+
+/* ── MOBILE NAV ── */
+function toggleMob(){document.getElementById('mobNav').classList.toggle('open');}
+function closeMob(){document.getElementById('mobNav').classList.remove('open');}
+document.addEventListener('click',e=>{
+  const nav=document.getElementById('mobNav'), btn=document.querySelector('.nav-toggle');
+  if(nav.classList.contains('open') && !nav.contains(e.target) && e.target!==btn) closeMob();
+});
+
+/* ── FORM SUBMIT ── */
+function sendForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('fBtn'), name=document.getElementById('fn').value;
+  btn.textContent='جارٍ الإرسال...'; btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='إرسال الرسالة ←'; btn.disabled=false;
+    document.getElementById('cForm').reset();
+    document.getElementById('tm').textContent='شكراً '+name+'! تم استلام رسالتك وسنتواصل معك قريباً.';
+    const t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),5000);
+  },1300);
+}
+
+/* ── NAV SMOOTH SCROLL (prevent default for anchor links) ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
